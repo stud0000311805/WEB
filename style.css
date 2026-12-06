@@ -1,34 +1,46 @@
+.list-items,
+.list-item__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .list-item {
   font-size: 16px;
 }
-
 .list-item__inner {
   display: flex;
   align-items: center;
   gap: 0.5em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
 }
-
 .list-item__items {
   padding-left: 1.5em;
+}
+.list-item__items[hidden] {
   display: none;
 }
-
 .list-item__arrow {
-  width: 1em;
+  flex: 0 0 1em;
   height: 1em;
+}
+button > .list-item__arrow {
+  background: url("img/chevron-down.png") center/contain no-repeat;
+  transform: rotate(-90deg);
+}
+.list-item_open > button > .list-item__arrow {
+  transform: rotate(0deg);
+}
+.list-item__folder {
+  flex: 0 0 2em;
+  height: 2em;
+  background: url("img/folder.png") center/contain no-repeat;
+}
+
+button.list-item__inner {
   cursor: pointer;
 }
-
-.list-item__folder {
-  width: 2em;
-}
-
-.list-item_open > .list-item__items {
-  display: block;
-}
-
-.list-item_open > .list-item__inner .list-item__arrow {
-  transform: rotate(180deg);
-}
-
-/*# sourceMappingURL=style.css.map */
